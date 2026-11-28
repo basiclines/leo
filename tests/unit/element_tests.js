@@ -39,6 +39,52 @@ describe('LEOElement', function() {
 		})
 	})
 
+	describe('lifecycle callbacks', function() {
+		it('runs connection hooks in order and marks the element as mounted', function() {
+			let calls = []
+			let element = Object.create(LEOElement.prototype)
+			element.attributes = []
+			element.beforeMount = function() { calls.push('beforeMount') }
+			element.render = function() {
+				calls.push('render')
+				return 'initial content'
+			}
+			element.renderStrategy = function(content) {
+				assert.equal(content, 'initial content')
+				calls.push('renderStrategy')
+			}
+			element.bind = function() { calls.push('bind') }
+			element.mount = function() { calls.push('mount') }
+
+			element.connectedCallback()
+
+			assert.deepEqual(calls, ['beforeMount', 'render', 'renderStrategy', 'bind', 'mount'])
+			assert.equal(element.isMounted, true)
+		})
+
+		it('removes attrs and data listeners and resets mounted state on disconnect', function() {
+			let dismounted = false
+			let element = Object.create(LEOElement.prototype)
+			element.attributes = []
+			element.render = function() { return '' }
+			element.renderStrategy = function() {}
+			element.dismount = function() { dismounted = true }
+			element.connectedCallback()
+			let attrs = element.attrs
+			let data = element.data
+
+			assert.equal(attrs.listeners.length, 1)
+			assert.equal(data.listeners.length, 1)
+
+			element.disconnectedCallback()
+
+			assert.deepEqual(attrs.listeners, [])
+			assert.deepEqual(data.listeners, [])
+			assert.equal(dismounted, true)
+			assert.equal(element.isMounted, false)
+		})
+	})
+
 	describe('.find()', function() {
 		it('returns the matching descendant element', function() {
 			let matchingDescendant = {}
