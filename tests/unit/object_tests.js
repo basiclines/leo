@@ -244,6 +244,31 @@ describe('LEOObject', function() {
 			ObservableModel.value = STRING_VALUE
 		})
 
+		it('should release an observable after removing its last listener', function() {
+			let TestModel = new LEOObject()
+			let ObservableModel = new LEOObject()
+
+			TestModel.listenTo(ObservableModel, 'change:value', () => {})
+			TestModel.stopListening(ObservableModel, 'change:value')
+
+			assert.deepEqual(TestModel.listenToReferences, [])
+		})
+
+		it('should retain an observable while another listener remains', function() {
+			let TestModel = new LEOObject()
+			let ObservableModel = new LEOObject()
+			let handler = () => {}
+
+			TestModel.listenTo(ObservableModel, 'change:value', handler)
+			TestModel.listenTo(ObservableModel, 'change:other', () => {})
+			TestModel.stopListening(ObservableModel, 'change:value', handler)
+
+			assert.notEqual(TestModel.listenToReferences.indexOf(ObservableModel), -1)
+
+			TestModel.stopListening(ObservableModel, 'change:other')
+			assert.deepEqual(TestModel.listenToReferences, [])
+		})
+
 		it('all callbacks should be removed for specific model', function(done) {
 			let TestModel = new LEOObject()
 			let ObservableModel = new LEOObject()
