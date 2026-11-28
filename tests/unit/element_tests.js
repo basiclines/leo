@@ -5,13 +5,14 @@ global.customElements = { define() {} }
 
 const Module = require('module')
 const originalLoad = Module._load
-let LEOElement
+let LEOElement, LEOObject
 try {
 	Module._load = function(request, parent, isMain) {
 		if (request.includes('@webcomponents/custom-elements')) return {}
 		return originalLoad.call(this, request, parent, isMain)
 	}
 	LEOElement = require('../../src/element').default
+	LEOObject = require('../../src/object').default
 } finally {
 	Module._load = originalLoad
 }
@@ -61,6 +62,71 @@ describe('LEOElement', function() {
 			}
 
 			assert.equal(element.findAll('.target'), matchingDescendants)
+		})
+	})
+
+	describe('.observeAttrsAndData()', function() {
+		let createElement = function() {
+			let element = Object.create(LEOElement.prototype)
+			element.attrs = new LEOObject({})
+			element.data = new LEOObject({})
+			element.domAttributes = {}
+			element.renderedContent = []
+			element.setAttribute = function(property, value) {
+				this.domAttributes[property] = value
+			}
+			element.removeAttribute = function(property) {
+				delete this.domAttributes[property]
+			}
+			element.render = function() { return '<span>rendered</span>' }
+			element.renderStrategy = function(content) {
+				this.renderedContent.push(content)
+			}
+			return element
+		}
+
+		it('syncs accepted attribute changes and renders the content', function() {
+			let element = createElement()
+			element.observeAttrsAndData()
+
+			element.attrs.title = 'updated'
+
+			assert.equal(element.domAttributes.title, 'updated')
+			assert.deepEqual(element.renderedContent, ['<span>rendered</span>'])
+		})
+
+		it('renders accepted data changes without changing element attributes', function() {
+			let element = createElement()
+			element.domAttributes.title = 'unchanged'
+			element.observeAttrsAndData()
+
+			element.data.message = 'updated'
+
+			assert.deepEqual(element.domAttributes, { title: 'unchanged' })
+			assert.deepEqual(element.renderedContent, ['<span>rendered</span>'])
+		})
+
+		it('suppresses rejected attribute updates and renders', function() {
+			let element = createElement()
+			element.shouldRender = function() { return false }
+			element.observeAttrsAndData()
+
+			element.attrs.title = 'rejected'
+
+			assert.deepEqual(element.domAttributes, {})
+			assert.deepEqual(element.renderedContent, [])
+		})
+
+		it('suppresses rejected data renders', function() {
+			let element = createElement()
+			element.domAttributes.title = 'unchanged'
+			element.shouldRender = function() { return false }
+			element.observeAttrsAndData()
+
+			element.data.message = 'rejected'
+
+			assert.deepEqual(element.domAttributes, { title: 'unchanged' })
+			assert.deepEqual(element.renderedContent, [])
 		})
 	})
 
