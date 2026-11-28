@@ -19,6 +19,30 @@ describe('LEOObject', function() {
 			TestModel.value = STRING_VALUE
 			assert.equal(TestModel.attributes.value, STRING_VALUE)
 		})
+
+		it('keeps attributes and change listeners in sync when the value type changes', function() {
+			let TestModel = new LEOObject()
+			let changes = []
+			let valueChanges = []
+			TestModel.on('change', (value, property) => changes.push([value, property]))
+			TestModel.on('change:value', value => valueChanges.push(value))
+
+			TestModel.value = 1
+			assert.strictEqual(TestModel.value, 1)
+			assert.strictEqual(TestModel.attributes.value, 1)
+
+			TestModel.value = '1'
+			assert.strictEqual(TestModel.value, '1')
+			assert.strictEqual(TestModel.attributes.value, '1')
+			assert.deepStrictEqual(changes, [[1, 'value'], ['1', 'value']])
+			assert.deepStrictEqual(valueChanges, [1, '1'])
+
+			TestModel.value = '1'
+			assert.strictEqual(TestModel.value, '1')
+			assert.strictEqual(TestModel.attributes.value, '1')
+			assert.deepStrictEqual(changes, [[1, 'value'], ['1', 'value']])
+			assert.deepStrictEqual(valueChanges, [1, '1'])
+		})
 	})
 
 	describe('.clear()', function() {
