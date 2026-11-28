@@ -65,6 +65,19 @@ describe('LEOObject', function() {
 			ClonedModel.value = ''
 			assert.notEqual(ClonedModel.value, TestModel.value)
 		})
+
+		it('Cloned model should not trigger the original model listeners', function() {
+			let Model = new LEOObject({ value: STRING_VALUE })
+			let listenerValues = []
+			Model.on('change:value', value => listenerValues.push(value))
+
+			let Clone = Model.clone()
+			Clone.value = 'clone value'
+			assert.deepEqual(listenerValues, [])
+
+			Model.value = 'original value'
+			assert.deepEqual(listenerValues, ['original value'])
+		})
 	})
 
 	describe('.has()', function() {
