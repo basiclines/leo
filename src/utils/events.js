@@ -96,6 +96,10 @@ function UnbindObservable(target, observable, event, handler) {
 				if (sameOwner) delete observable.listeners[idx]
 			}
 		})
+
+		if (!observable.listeners.some(listener => listener && listener.owner == target)) {
+			target.listenToReferences = target.listenToReferences.filter(reference => reference !== observable)
+		}
 	}
 }
 
