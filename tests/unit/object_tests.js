@@ -26,6 +26,23 @@ describe('LEOObject', function() {
 		TestModel.value = STRING_VALUE
 		TestModel.clear()
 
+		it('triggers each property change once and clears all attributes', function() {
+			let TestModel = new LEOObject({ value: STRING_VALUE, other: STRING_VALUE })
+			let valueChanges = 0
+			let otherChanges = 0
+			TestModel.on('change:value', () => { valueChanges++ })
+			TestModel.on('change:other', () => { otherChanges++ })
+
+			TestModel.clear()
+
+			assert.equal(valueChanges, 1)
+			assert.equal(otherChanges, 1)
+			assert.equal(typeof TestModel.value, 'undefined')
+			assert.equal(typeof TestModel.other, 'undefined')
+			assert.deepEqual(TestModel.attributes, {})
+			assert.equal(TestModel.isEmpty, true)
+		})
+
 		it('value should be undefined', function() {
 			assert.equal(typeof TestModel.value, 'undefined')
 		})
