@@ -76,26 +76,29 @@ function BindObservable(target, observable, event, handler) {
 function UnbindObservable(target, observable, event, handler) {
 	if (!observable) {
 		target.listenToReferences.forEach(reference => {
-			reference.listeners.forEach((listener, idx) => {
-				if (listener.owner == target) delete reference.listeners[idx]
-			})
+			for (let idx = reference.listeners.length - 1; idx >= 0; idx--) {
+				const listener = reference.listeners[idx]
+				if (listener && listener.owner == target) reference.listeners.splice(idx, 1)
+			}
 		})
 		target.listenToReferences = []
 	} else {
-		observable.listeners.forEach((listener, idx) => {
+		for (let idx = observable.listeners.length - 1; idx >= 0; idx--) {
+			const listener = observable.listeners[idx]
+			if (!listener) continue
 			var sameEvent = (listener.event === event)
 			var sameHandler = (listener.handler == handler)
 			var sameOwner = (listener.owner == target)
 
 			if (event && handler) {
-				if (sameOwner && sameEvent && sameHandler) delete observable.listeners[idx]
+				if (sameOwner && sameEvent && sameHandler) observable.listeners.splice(idx, 1)
 			} else
 			if (event) {
-				if (sameOwner && sameEvent) delete observable.listeners[idx]
+				if (sameOwner && sameEvent) observable.listeners.splice(idx, 1)
 			} else {
-				if (sameOwner) delete observable.listeners[idx]
+				if (sameOwner) observable.listeners.splice(idx, 1)
 			}
-		})
+		}
 
 		if (!observable.listeners.some(listener => listener && listener.owner == target)) {
 			target.listenToReferences = target.listenToReferences.filter(reference => reference !== observable)

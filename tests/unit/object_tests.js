@@ -317,6 +317,21 @@ describe('LEOObject', function() {
 			assert.deepEqual(TestModel.listenToReferences, [])
 		})
 
+		it('should remove all owned listeners without leaving sparse entries', function() {
+			let TestModel = new LEOObject()
+			let OtherModel = new LEOObject()
+			let ObservableModel = new LEOObject()
+
+			TestModel.listenTo(ObservableModel, 'change:value', () => {})
+			TestModel.listenTo(ObservableModel, 'change:other', () => {})
+			OtherModel.listenTo(ObservableModel, 'change:value', () => {})
+			TestModel.stopListening(ObservableModel)
+
+			assert.strictEqual(ObservableModel.listeners.length, 1)
+			assert.strictEqual(ObservableModel.listeners[0].owner, OtherModel)
+			assert.ok(ObservableModel.listeners.every(listener => listener.owner !== TestModel))
+		})
+
 		it('all callbacks should be removed for specific model', function(done) {
 			let TestModel = new LEOObject()
 			let ObservableModel = new LEOObject()
