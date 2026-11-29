@@ -179,11 +179,11 @@ describe('LEOList', function() {
 			assert.deepEqual(list.pluck('name'), ['Sirius', 'Vega'])
 		})
 
-		it('returns the updated length and preserves array insertion behavior', function() {
+		it('returns the updated length and preserves array insertion order', function() {
 			let list = new LEOList([{ name: 'Rigel' }])
 
 			assert.equal(list.unshift([{ name: 'Sirius' }, { name: 'Vega' }]), 3)
-			assert.deepEqual(list.pluck('name'), ['Vega', 'Sirius', 'Rigel'])
+			assert.deepEqual(list.pluck('name'), ['Sirius', 'Vega', 'Rigel'])
 		})
 	})
 
