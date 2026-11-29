@@ -37,6 +37,24 @@ describe('LEOElement', function() {
 			listeners.blur()
 			assert.equal(blurEvents, 1)
 		})
+
+		it('binds onKeyup to keyup and not change', function() {
+			let listeners = {}
+			let keyupEvents = 0
+			let element = Object.create(LEOElement.prototype)
+			element.onChange = function() {}
+			element.onKeyup = function() { keyupEvents++ }
+			element.addEventListener = function(event, handler) {
+				listeners[event] = handler
+			}
+
+			element.bind()
+			listeners.change()
+			assert.equal(keyupEvents, 0)
+
+			listeners.keyup()
+			assert.equal(keyupEvents, 1)
+		})
 	})
 
 	describe('lifecycle callbacks', function() {
