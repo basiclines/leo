@@ -62,6 +62,21 @@ describe('LEOElement', function() {
 			assert.equal(element.isMounted, true)
 		})
 
+		it('initializes attrs from existing DOM attributes', function() {
+			let element = Object.create(LEOElement.prototype)
+			element.attributes = [
+				{ name: 'title', value: 'Existing title' },
+				{ name: 'data-mode', value: 'expanded' }
+			]
+			element.render = function() { return '' }
+			element.renderStrategy = function() {}
+
+			element.connectedCallback()
+
+			assert.equal(element.attrs.title, 'Existing title')
+			assert.equal(element.attrs['data-mode'], 'expanded')
+		})
+
 		it('removes attrs and data listeners and resets mounted state on disconnect', function() {
 			let dismounted = false
 			let element = Object.create(LEOElement.prototype)
