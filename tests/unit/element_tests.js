@@ -19,6 +19,73 @@ try {
 
 describe('LEOElement', function() {
 
+	describe('.renderStrategy()', function() {
+		let withDocument = function(document, callback) {
+			let originalDocument = global.document
+			global.document = document
+			try {
+				callback()
+			} finally {
+				if (typeof originalDocument === 'undefined') {
+					delete global.document
+				} else {
+					global.document = originalDocument
+				}
+			}
+		}
+
+		let createElement = function(children) {
+			let element = Object.create(LEOElement.prototype)
+			element.childNodes = children.slice()
+			Object.defineProperty(element, 'firstChild', {
+				get() { return element.childNodes[0] || null }
+			})
+			element.removeChild = function(child) {
+				assert.equal(element.childNodes[0], child)
+				element.childNodes.shift()
+			}
+			element.appendChild = function(fragment) {
+				element.childNodes.push(...fragment.childNodes)
+			}
+			return element
+		}
+
+		it('replaces existing children with parsed markup', function() {
+			let existingChild = {}
+			let parsedChild = {}
+			let fragment = { childNodes: [parsedChild] }
+			let markup = '<span>new content</span>'
+			let selectedNode, parsedMarkup
+			let element = createElement([existingChild])
+			let range = {
+				selectNode(node) { selectedNode = node },
+				createContextualFragment(content) {
+					parsedMarkup = content
+					return fragment
+				}
+			}
+
+			withDocument({ createRange() { return range } }, function() {
+				element.renderStrategy(markup)
+			})
+
+			assert.equal(selectedNode, element)
+			assert.equal(parsedMarkup, markup)
+			assert.deepEqual(element.childNodes, [parsedChild])
+		})
+
+		it('leaves existing children unchanged when content is undefined', function() {
+			let existingChild = {}
+			let element = createElement([existingChild])
+
+			withDocument({ createRange() { assert.fail('should not create a range') } }, function() {
+				element.renderStrategy()
+			})
+
+			assert.deepEqual(element.childNodes, [existingChild])
+		})
+	})
+
 	describe('.bind()', function() {
 		it('binds onBlur to blur and not change', function() {
 			let listeners = {}
