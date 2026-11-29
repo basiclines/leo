@@ -20,7 +20,7 @@ class LEOElement extends HTMLElement {
 		/**
 		 * A handy place to put any data structure needed for rendering
 		 */
-		this.data = new LEOObject({})
+		if (!this.data) this.data = new LEOObject({})
 
 		this.beforeMount()
 		this.renderStrategy(this.render())

@@ -179,6 +179,30 @@ describe('LEOElement', function() {
 			assert.equal(element.attrs['data-mode'], 'expanded')
 		})
 
+		it('preserves data and resumes data change rendering after reconnect', function() {
+			let rendered = []
+			let element = Object.create(LEOElement.prototype)
+			element.attributes = []
+			element.render = function() { return this.data.message }
+			element.renderStrategy = function(content) { rendered.push(content) }
+
+			element.connectedCallback()
+			element.data.message = 'preserved'
+			let data = element.data
+
+			element.disconnectedCallback()
+			element.connectedCallback()
+
+			assert.strictEqual(element.data, data)
+			assert.equal(element.data.message, 'preserved')
+			assert.equal(element.data.listeners.length, 1)
+
+			element.data.message = 'updated'
+
+			assert.deepEqual(rendered, [undefined, 'preserved', 'preserved', 'updated'])
+			assert.equal(element.data.listeners.length, 1)
+		})
+
 		it('removes attrs and data listeners and resets mounted state on disconnect', function() {
 			let dismounted = false
 			let element = Object.create(LEOElement.prototype)
