@@ -145,6 +145,24 @@ describe('LEOObject', function() {
 		})
 	})
 
+	describe('.trigger()', function() {
+		it('passes the value to matching event listeners only', function() {
+			let TestModel = new LEOObject()
+			let value = { message: STRING_VALUE }
+			let receivedValues = []
+			let unrelatedEventCalls = 0
+
+			TestModel.on('custom:event', receivedValue => receivedValues.push(receivedValue))
+			TestModel.on('custom:event', receivedValue => receivedValues.push(receivedValue))
+			TestModel.on('other:event', () => { unrelatedEventCalls++ })
+
+			TestModel.trigger('custom:event', value)
+
+			assert.deepStrictEqual(receivedValues, [value, value])
+			assert.strictEqual(unrelatedEventCalls, 0)
+		})
+	})
+
 	describe('.off()', function() {
 		it('callback should be removed for specific event', function(done) {
 			let TestModel = new LEOObject()
