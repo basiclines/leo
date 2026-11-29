@@ -68,7 +68,7 @@ class LEOObject {
 	 */
 	clone() {
 		var attributes = Object.assign({}, this.attributes)
-		return new LEOObject(attributes)
+		return new this.constructor(attributes)
 	}
 
 	/**
