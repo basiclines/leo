@@ -90,6 +90,22 @@ describe('LEOObject', function() {
 			assert.notEqual(ClonedModel.value, TestModel.value)
 		})
 
+		it('preserves the subclass type and copies its attributes', function() {
+			class TestObject extends LEOObject {
+				testMethod() {
+					return 'subclass'
+				}
+			}
+
+			let Model = new TestObject({ value: STRING_VALUE })
+			let Clone = Model.clone()
+
+			assert.ok(Clone instanceof TestObject)
+			assert.equal(Clone.testMethod(), 'subclass')
+			assert.deepEqual(Clone.attributes, Model.attributes)
+			assert.notStrictEqual(Clone.attributes, Model.attributes)
+		})
+
 		it('Cloned model should not trigger the original model listeners', function() {
 			let Model = new LEOObject({ value: STRING_VALUE })
 			let listenerValues = []
