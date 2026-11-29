@@ -25,9 +25,10 @@ class LEOObject {
 	 * Triggers an event with a custom value.
 	 * @param {string} event
 	 * @param {any} value
+	 * @param {string} [property]
 	 */
-	trigger(event, value) {
-		Trigger(this, event, value)
+	trigger(event, value, property) {
+		Trigger(this, event, value, property)
 	}
 
 	/**
@@ -56,8 +57,10 @@ class LEOObject {
 	 */
 	clear() {
 		Object.keys(this.attributes).forEach(property => {
+			const value = this.attributes[property]
 			delete this[property]
-			this.trigger(`change:${property}`)
+			this.trigger('change', value, property)
+			this.trigger(`change:${property}`, value, property)
 		})
 		this.attributes = {}
 	}
