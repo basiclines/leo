@@ -133,6 +133,35 @@ describe('LEOElement', function() {
 			assert.equal(dismounted, true)
 			assert.equal(element.isMounted, false)
 		})
+
+		it('removes bound event listeners on disconnect and rebinds once on reconnect', function() {
+			let listeners = {}
+			let clicks = 0
+			let element = Object.create(LEOElement.prototype)
+			element.attributes = []
+			element.onClick = function() { clicks++ }
+			element.addEventListener = function(event, handler) {
+				if (!listeners[event]) listeners[event] = []
+				listeners[event].push(handler)
+			}
+			element.removeEventListener = function(event, handler) {
+				listeners[event] = listeners[event].filter(listener => listener !== handler)
+			}
+			element.render = function() { return '' }
+			element.renderStrategy = function() {}
+
+			element.connectedCallback()
+			listeners.click[0]()
+			assert.equal(clicks, 1)
+
+			element.disconnectedCallback()
+			assert.deepEqual(listeners.click, [])
+
+			element.connectedCallback()
+			assert.equal(listeners.click.length, 1)
+			listeners.click[0]()
+			assert.equal(clicks, 2)
+		})
 	})
 
 	describe('.find()', function() {

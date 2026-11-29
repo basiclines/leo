@@ -34,6 +34,12 @@ class LEOElement extends HTMLElement {
 		this.attrs.off()
 		this.data.off()
 		this.dismount()
+		if (this._boundEventListeners) {
+			this._boundEventListeners.forEach(({ event, handler }) => {
+				this.removeEventListener(event, handler)
+			})
+			this._boundEventListeners = []
+		}
 		this.isMounted = false
 	}
 
@@ -127,17 +133,23 @@ class LEOElement extends HTMLElement {
 	 * Fired before mount() to allow proper event binding
 	 */
 	bind() {
-		if (this.onScroll) this.addEventListener('scroll', this.onScroll)
-		if (this.onClick) this.addEventListener('click', this.onClick)
-		if (this.onMouseOver) this.addEventListener('mouseover', this.onMouseOver)
-		if (this.onMouseOut) this.addEventListener('mouseout', this.onMouseOut)
-		if (this.onMouseEnter) this.addEventListener('mouseenter', this.onMouseEnter)
-		if (this.onMouseLeave) this.addEventListener('mouseleave', this.onMouseLeave)
-		if (this.onKeyup) this.addEventListener('keyup', this.onKeyup)
-		if (this.onKeydown) this.addEventListener('keydown', this.onKeydown)
-		if (this.onChange) this.addEventListener('change', this.onChange)
-		if (this.onFocus) this.addEventListener('focus', this.onFocus)
-		if (this.onBlur) this.addEventListener('blur', this.onBlur)
+		if (!this._boundEventListeners) this._boundEventListeners = []
+		if (this.onScroll) this.bindEventListener('scroll', this.onScroll)
+		if (this.onClick) this.bindEventListener('click', this.onClick)
+		if (this.onMouseOver) this.bindEventListener('mouseover', this.onMouseOver)
+		if (this.onMouseOut) this.bindEventListener('mouseout', this.onMouseOut)
+		if (this.onMouseEnter) this.bindEventListener('mouseenter', this.onMouseEnter)
+		if (this.onMouseLeave) this.bindEventListener('mouseleave', this.onMouseLeave)
+		if (this.onKeyup) this.bindEventListener('keyup', this.onKeyup)
+		if (this.onKeydown) this.bindEventListener('keydown', this.onKeydown)
+		if (this.onChange) this.bindEventListener('change', this.onChange)
+		if (this.onFocus) this.bindEventListener('focus', this.onFocus)
+		if (this.onBlur) this.bindEventListener('blur', this.onBlur)
+	}
+
+	bindEventListener(event, handler) {
+		this.addEventListener(event, handler)
+		this._boundEventListeners.push({ event, handler })
 	}
 
 }
