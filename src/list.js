@@ -98,7 +98,8 @@ class LEOList extends LEOObject {
 
 	add(models, toEnd = true) {
 		if (models && Array.isArray(models)) {
-			models.forEach(model => {
+			let orderedModels = toEnd ? models : models.slice().reverse()
+			orderedModels.forEach(model => {
 				let mod = new this.model(model)
 				Track(this, mod, toEnd)
 			})
