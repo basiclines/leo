@@ -191,6 +191,21 @@ describe('LEOElement', function() {
 			assert.deepEqual(element.renderedContent, ['<span>rendered</span>'])
 		})
 
+		it('removes cleared attributes from a connected element', function() {
+			let element = createElement()
+			element.attributes = [{ name: 'title', value: 'existing' }]
+			element.connectedCallback()
+			element.domAttributes.title = 'existing'
+
+			element.attrs.clear()
+
+			assert.deepEqual(element.domAttributes, {})
+			assert.deepEqual(element.renderedContent, [
+				'<span>rendered</span>',
+				'<span>rendered</span>'
+			])
+		})
+
 		it('renders accepted data changes without changing element attributes', function() {
 			let element = createElement()
 			element.domAttributes.title = 'unchanged'

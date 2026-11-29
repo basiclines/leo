@@ -101,7 +101,11 @@ class LEOElement extends HTMLElement {
 	observeAttrsAndData() {
 		this.attrs.on('change', (value, property) => {
 			if (this.shouldRender(property, value)) {
-				(value === null) ? this.removeAttribute(property) : this.setAttribute(property, value);
+				if (value === null || !Object.prototype.hasOwnProperty.call(this.attrs, property)) {
+					this.removeAttribute(property)
+				} else {
+					this.setAttribute(property, value)
+				}
 				this.renderStrategy(this.render())
 			}
 		})
