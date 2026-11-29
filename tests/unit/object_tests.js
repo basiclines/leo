@@ -52,19 +52,33 @@ describe('LEOObject', function() {
 
 		it('triggers each property change once and clears all attributes', function() {
 			let TestModel = new LEOObject({ value: STRING_VALUE, other: STRING_VALUE })
-			let valueChanges = 0
-			let otherChanges = 0
-			TestModel.on('change:value', () => { valueChanges++ })
-			TestModel.on('change:other', () => { otherChanges++ })
+			let changes = []
+			let valueChanges = []
+			let otherChanges = []
+			TestModel.on('change', (value, property) => changes.push([value, property]))
+			TestModel.on('change:value', (value, property) => valueChanges.push([value, property]))
+			TestModel.on('change:other', (value, property) => otherChanges.push([value, property]))
 
 			TestModel.clear()
 
-			assert.equal(valueChanges, 1)
-			assert.equal(otherChanges, 1)
+			assert.deepEqual(changes, [[STRING_VALUE, 'value'], [STRING_VALUE, 'other']])
+			assert.deepEqual(valueChanges, [[STRING_VALUE, 'value']])
+			assert.deepEqual(otherChanges, [[STRING_VALUE, 'other']])
 			assert.equal(typeof TestModel.value, 'undefined')
 			assert.equal(typeof TestModel.other, 'undefined')
 			assert.deepEqual(TestModel.attributes, {})
 			assert.equal(TestModel.isEmpty, true)
+		})
+
+		it('does not trigger change events when clearing an empty model', function() {
+			let TestModel = new LEOObject()
+			let changes = 0
+			TestModel.on('change', () => { changes++ })
+			TestModel.on('change:value', () => { changes++ })
+
+			TestModel.clear()
+
+			assert.equal(changes, 0)
 		})
 
 		it('value should be undefined', function() {
