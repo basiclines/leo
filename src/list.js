@@ -107,6 +107,7 @@ class LEOList extends LEOObject {
 		if (models) {
 			let mod = new this.model(models)
 			Track(this, mod, toEnd)
+			this.trigger('update', models)
 		}
 	}
 

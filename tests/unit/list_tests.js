@@ -84,6 +84,31 @@ describe('LEOList', function() {
 			assert.strictEqual(updatedModels, models)
 		})
 
+		it('emits one update with a single model for add, push, and unshift', function() {
+			let model = { name: 'Sirius' }
+			let adders = [
+				list => list.add(model),
+				list => list.push(model),
+				list => list.unshift(model)
+			]
+
+			adders.forEach(add => {
+				let list = new LEOList()
+				let updateEvents = 0
+				let updatedModel
+
+				list.on('update', function(addedModel) {
+					updateEvents++
+					updatedModel = addedModel
+				})
+
+				add(list)
+
+				assert.equal(updateEvents, 1)
+				assert.strictEqual(updatedModel, model)
+			})
+		})
+
 		it('emits a list-level change when an added model changes', function() {
 			let list = new LEOList()
 			list.push({ name: 'Sirius' })
