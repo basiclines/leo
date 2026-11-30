@@ -415,6 +415,34 @@ describe('LEOElement', function() {
 			assert.deepEqual(element.renderedContent, ['<span>rendered</span>'])
 		})
 
+		it('passes the changed property and value to shouldRender for attribute updates', function() {
+			let element = createElement()
+			let received
+			element.shouldRender = function(property, value) {
+				received = [property, value]
+				return true
+			}
+			element.observeAttrsAndData()
+
+			element.attrs.title = 'updated'
+
+			assert.deepEqual(received, ['title', 'updated'])
+		})
+
+		it('passes the changed property and value to shouldRender for data updates', function() {
+			let element = createElement()
+			let received
+			element.shouldRender = function(property, value) {
+				received = [property, value]
+				return true
+			}
+			element.observeAttrsAndData()
+
+			element.data.message = 'updated'
+
+			assert.deepEqual(received, ['message', 'updated'])
+		})
+
 		it('suppresses rejected attribute updates and renders', function() {
 			let element = createElement()
 			element.shouldRender = function() { return false }
