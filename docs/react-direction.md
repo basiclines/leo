@@ -31,8 +31,11 @@ latest branch-neutral GitHub issue titled `LEO weekly framework evidence —
 YYYY-Www (YYYY-MM-DD)` and its `<!-- leo-weekly-evidence:YYYY-Www -->` marker.
 When available, consult the archived report under the `leo-weekly-evidence`
 tag (`basiclines/leo/reports/YYYY-Www.md`) and its pointer
-(`basiclines/leo/latest.json`). The first report is pending: missing evidence
-is unknown, not a reason to block ordinary work or invent findings.
+(`basiclines/leo/latest.json`). The current baseline is the
+[2026-W49 report](https://github.com/basiclines/leo/issues/121); it is a
+snapshot, not a trend or direct LEO user research. Continue to consult the
+latest report; missing evidence is unknown, not a reason to block ordinary work
+or invent findings.
 
 Record in the relevant path's roadmap or pull request the dated framework prior
 art and direct user feedback that apply, the hypothesis, tradeoffs,
