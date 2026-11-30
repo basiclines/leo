@@ -191,6 +191,24 @@ describe('LEOObject', function() {
 			assert.deepStrictEqual(receivedValues, [value, value])
 			assert.strictEqual(unrelatedEventCalls, 0)
 		})
+
+		it('passes the value and property to matching event listeners only', function() {
+			let TestModel = new LEOObject()
+			let value = { message: STRING_VALUE }
+			let property = 'message'
+			let receivedArguments = []
+			let unrelatedEventCalls = 0
+
+			TestModel.on('custom:event', (receivedValue, receivedProperty) => {
+				receivedArguments.push([receivedValue, receivedProperty])
+			})
+			TestModel.on('other:event', () => { unrelatedEventCalls++ })
+
+			TestModel.trigger('custom:event', value, property)
+
+			assert.deepStrictEqual(receivedArguments, [[value, property]])
+			assert.strictEqual(unrelatedEventCalls, 0)
+		})
 	})
 
 	describe('.off()', function() {
