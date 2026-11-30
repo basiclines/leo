@@ -27,10 +27,12 @@ class LEOList extends LEOObject {
 	/**
 	 * Shortcut for Array.reduce
 	 * @param {function} callback
-	 * @param {any} initalValue
+	 * @param {any} [initialValue]
 	 */
-	reduce(callback, initalValue) {
-		return this.models.reduce(callback, initalValue)
+	reduce(callback, initialValue) {
+		return arguments.length < 2
+			? this.models.reduce(callback)
+			: this.models.reduce(callback, initialValue)
 	}
 
 	/**
