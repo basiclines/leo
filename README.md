@@ -149,7 +149,7 @@ A list (Array) of objects that inherits all event based behaviour from LEOObject
 | :----------- | :----------- | :------------ |
 | **.map()** | callback *&lt;function&gt;* | Shortcut for Array.map |
 | **.forEach()** | callback *&lt;function&gt;* | Shortcut for Array.forEach |
-| **.reduce()** | callback *&lt;function&gt;*, initalValue *&lt;any&gt;* | Shortcut for Array.reduce |
+| **.reduce()** | callback *&lt;function&gt;*, initialValue *&lt;any&gt;* (optional) | Shortcut for Array.reduce |
 | **.find()** | callback *&lt;function&gt;* | Shortcut for Array.find |
 | **.filter()** | callback *&lt;function&gt;* | Shortcut for Array.filter |
 | **.every()** | callback *&lt;function&gt;* | Shortcut for Array.every |

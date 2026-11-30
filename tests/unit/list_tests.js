@@ -232,6 +232,39 @@ describe('LEOList', function() {
 
 			assert.equal(list.reduce((total, model) => total + model.value, 7), 7)
 		})
+
+		it('uses the first model as the initial accumulator when omitted', function() {
+			let list = new LEOList()
+			list.push([{ value: 2 }, { value: 3 }])
+
+			assert.equal(list.reduce((total, model) => total.value + model.value), 5)
+		})
+
+		it('returns the sole model without invoking the callback when omitted', function() {
+			let list = new LEOList([{ value: 2 }])
+			let model = list.models[0]
+			let callbackCalls = 0
+
+			assert.strictEqual(list.reduce(() => callbackCalls++), model)
+			assert.equal(callbackCalls, 0)
+		})
+
+		it('uses an explicitly provided undefined initial value', function() {
+			let list = new LEOList([{ value: 2 }])
+			let callbackCalls = 0
+
+			assert.equal(list.reduce((total, model) => {
+				callbackCalls++
+				return model.value
+			}, undefined), 2)
+			assert.equal(callbackCalls, 1)
+		})
+
+		it('throws for an empty list when the initial value is omitted', function() {
+			let list = new LEOList()
+
+			assert.throws(() => list.reduce((total, model) => total + model.value), TypeError)
+		})
 	})
 
 	describe('.find()', function() {
