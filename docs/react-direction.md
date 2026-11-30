@@ -21,8 +21,10 @@ not a fourth direction. Each direction's pull requests target its own numbered
 branch. Share review findings, fixture results and measurements across paths so
 each approach can learn from the others, but do not merge paths automatically.
 Adopting work across paths requires an explicit, reviewed decision. `master`
-remains the default/release branch; routine issue work continues to branch from
-`master` (for example, `factory/issue-<number>`).
+remains the default/release branch, not an automatic work target. Current
+delivery work must branch from and target its explicitly assigned
+`development/path-N`; release integration or separate maintenance on `master`
+requires explicit owner authorization.
 
 ### Shared decision discipline
 
