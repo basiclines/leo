@@ -1,5 +1,6 @@
 import assert from 'assert'
 import LEOList from 'src/list'
+import LEOObject from 'src/object'
 
 describe('LEOList', function() {
 
@@ -24,6 +25,35 @@ describe('LEOList', function() {
 			list.push({ name: 'Sirius' })
 
 			assert.strictEqual(list.isEmpty, false)
+		})
+	})
+
+	describe('.add()', function() {
+		it('uses the configured model for arrays and single models', function() {
+			class CustomModel extends LEOObject {}
+			let list = new LEOList()
+			let addedModels = []
+			list.model = CustomModel
+			list.on('add', model => addedModels.push(model))
+
+			list.add([{ name: 'Sirius' }, { name: 'Vega' }])
+			list.add({ name: 'Rigel' })
+
+			assert.deepEqual(list.pluck('name'), ['Sirius', 'Vega', 'Rigel'])
+			assert.equal(list.models.length, 3)
+			list.models.forEach(model => assert.ok(model instanceof CustomModel))
+			assert.deepStrictEqual(list.models, addedModels)
+		})
+
+		it('does not change the list when given a falsey input', function() {
+			let list = new LEOList()
+			let updateEvents = 0
+			list.on('update', () => updateEvents++)
+
+			list.add(false)
+
+			assert.equal(list.length, 0)
+			assert.equal(updateEvents, 0)
 		})
 	})
 
