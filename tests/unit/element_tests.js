@@ -178,6 +178,32 @@ describe('LEOElement', function() {
 		})
 	})
 
+	describe('.explodeAttributes()', function() {
+		it('returns all DOM attribute names and values', function() {
+			let element = Object.create(LEOElement.prototype)
+			element.attributes = [
+				{ name: 'title', value: 'A title' },
+				{ name: 'data-mode', value: 'expanded' },
+				{ name: 'data-empty', value: '' },
+				{ name: 'aria-label', value: '  ' }
+			]
+
+			assert.deepEqual(element.explodeAttributes(), {
+				title: 'A title',
+				'data-mode': 'expanded',
+				'data-empty': '',
+				'aria-label': '  '
+			})
+		})
+
+		it('returns an empty object when there are no DOM attributes', function() {
+			let element = Object.create(LEOElement.prototype)
+			element.attributes = []
+
+			assert.deepEqual(element.explodeAttributes(), {})
+		})
+	})
+
 	describe('lifecycle callbacks', function() {
 		it('runs connection hooks in order and marks the element as mounted', function() {
 			let calls = []
