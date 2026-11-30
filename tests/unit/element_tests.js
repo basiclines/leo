@@ -168,7 +168,9 @@ describe('LEOElement', function() {
 			let element = Object.create(LEOElement.prototype)
 			element.attributes = [
 				{ name: 'title', value: 'Existing title' },
-				{ name: 'data-mode', value: 'expanded' }
+				{ name: 'data-mode', value: 'expanded' },
+				{ name: 'data-empty', value: '' },
+				{ name: 'aria-label', value: '  ' }
 			]
 			element.render = function() { return '' }
 			element.renderStrategy = function() {}
@@ -177,6 +179,19 @@ describe('LEOElement', function() {
 
 			assert.equal(element.attrs.title, 'Existing title')
 			assert.equal(element.attrs['data-mode'], 'expanded')
+			assert.equal(element.attrs['data-empty'], '')
+			assert.equal(element.attrs['aria-label'], '  ')
+		})
+
+		it('initializes attrs as an empty object when there are no DOM attributes', function() {
+			let element = Object.create(LEOElement.prototype)
+			element.attributes = []
+			element.render = function() { return '' }
+			element.renderStrategy = function() {}
+
+			element.connectedCallback()
+
+			assert.deepEqual(element.attrs.attributes, {})
 		})
 
 		it('preserves data and resumes data change rendering after reconnect', function() {
