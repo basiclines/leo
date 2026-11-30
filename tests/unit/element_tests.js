@@ -87,6 +87,43 @@ describe('LEOElement', function() {
 	})
 
 	describe('.bind()', function() {
+		it('binds remaining handlers to their events and keeps change separate', function() {
+			let bindings = [
+				['onScroll', 'scroll'],
+				['onClick', 'click'],
+				['onMouseOver', 'mouseover'],
+				['onMouseOut', 'mouseout'],
+				['onMouseEnter', 'mouseenter'],
+				['onMouseLeave', 'mouseleave'],
+				['onFocus', 'focus'],
+				['onBlur', 'blur']
+			]
+			let listeners = {}
+			let calls = {}
+			let changeCalls = 0
+			let element = Object.create(LEOElement.prototype)
+			element.onChange = function() { changeCalls++ }
+			bindings.forEach(function([handler]) {
+				element[handler] = function() { calls[handler] = (calls[handler] || 0) + 1 }
+			})
+			element.addEventListener = function(event, handler) {
+				listeners[event] = handler
+			}
+
+			element.bind()
+
+			assert.strictEqual(listeners.change, element.onChange)
+			listeners.change()
+			assert.equal(changeCalls, 1)
+			assert.deepEqual(calls, {})
+
+			bindings.forEach(function([handler, event]) {
+				assert.strictEqual(listeners[event], element[handler])
+				listeners[event]()
+				assert.equal(calls[handler], 1)
+			})
+		})
+
 		it('binds onBlur to blur and not change', function() {
 			let listeners = {}
 			let blurEvents = 0
