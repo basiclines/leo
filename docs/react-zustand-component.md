@@ -62,11 +62,25 @@ pure because React may render more than once. `setupDependencies()` and
 `layoutDependencies()` return fixed-length arrays, like React effect
 dependencies; a changed dependency cleans up and re-runs its effect.
 
+### Render-phase contract
+
+The wrapper constructs the controller and calls `init()`, dependency methods,
+and `render()` while React is rendering. React may replay or abandon that work,
+so constructors, field initializers, `init()`, dependency methods, and `render()`
+must be safe to run repeatedly and have no external side effects. Do not start
+I/O, subscriptions, timers, or event listeners, mutate the DOM or shared state,
+or rely on any of these methods running exactly once. `render()` should only
+describe the UI. Put committed resource setup in `setup()` or `layout()` and
+return cleanup for it.
+
 Lifecycle vocabulary, each mapped to what React really guarantees:
 
 | Phase | React mechanism | Guarantee |
 | --- | --- | --- |
-| `init()` | render (pure) | May run more than once; no side effects |
+| Constructor and field initializers | render | May run for work that never commits; keep side-effect-free and repeatable |
+| `init()` | render | May run more than once; no once-only guarantee |
+| `setupDependencies()` / `layoutDependencies()` | render | May run more than once; return stable-length dependencies without side effects |
+| `render()` | render | May run for work that never commits; describe UI without side effects |
 | `setup()` / returns cleanup | `useEffect` | Runs after commit; Strict Mode replays it, cleanup must undo setup |
 | `layout()` / returns cleanup | `useLayoutEffect` | Before paint on the client; Strict Mode replays it |
 | model subscription | `useSyncExternalStore` | Disposed automatically |
