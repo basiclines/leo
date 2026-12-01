@@ -153,6 +153,53 @@ describe('Component experiment facade', () => {
 		expect(events.slice(-2)).toEqual(['layout-cleanup', 'cleanup'])
 	})
 
+	it('keeps init repeatable and effects commit-bound when render is replayed and abandoned', () => {
+		const pending = new Promise(() => {})
+		let initCalls = 0
+		let setups = 0
+		let cleanups = 0
+		let layouts = 0
+		let layoutCleanups = 0
+		function Suspend() {
+			throw pending
+		}
+		class Lifecycle extends Component {
+			init() {
+				initCalls++
+			}
+			setup() {
+				setups++
+				return () => cleanups++
+			}
+			layout() {
+				layouts++
+				return () => layoutCleanups++
+			}
+			render() {
+				return this.props.suspend
+					? createElement(Suspend)
+					: createElement('span', null, 'ready')
+			}
+		}
+		const LifecycleView = Component.create(Lifecycle)
+		const view = mount(createElement(Suspense, { fallback: 'pending' },
+			createElement(LifecycleView, { suspend: true })), { strict: true })
+
+		expect(view.container.textContent).toBe('pending')
+		expect(initCalls).toBeGreaterThan(1)
+		expect([setups, cleanups, layouts, layoutCleanups]).toEqual([0, 0, 0, 0])
+
+		view.rerender(createElement(Suspense, { fallback: 'pending' },
+			createElement(LifecycleView, { suspend: false })))
+		expect(view.container.textContent).toBe('ready')
+		expect(setups - cleanups).toBe(1)
+		expect(layouts - layoutCleanups).toBe(1)
+
+		view.unmount()
+		expect(setups).toBe(cleanups)
+		expect(layouts).toBe(layoutCleanups)
+	})
+
 	it('uses a fresh component instance for a fresh mount', () => {
 		let nextId = 0
 		class Identity extends Component {
