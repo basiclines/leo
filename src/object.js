@@ -1,9 +1,15 @@
 import Getter from 'src/utils/getter'
 import Setter from 'src/utils/setter'
 import { Trigger, Subscribe, Unsubscribe, BindObservable, UnbindObservable } from 'src/utils/events'
-import { createModelStore, modelStore, updateModelStore } from 'src/utils/model-store'
+import { createModelStore, modelStore, snapshotStore, updateModelStore } from 'src/utils/model-store'
 
 const targets = new WeakMap()
+
+function getModelStore(model) {
+	const target = targets.get(model)
+	if (!target) throw new TypeError('Expected a Model instance')
+	return snapshotStore(target)
+}
 
 class LEOObject {
 	/**
@@ -155,4 +161,5 @@ class LEOObject {
 
 }
 
+export { getModelStore }
 export default LEOObject

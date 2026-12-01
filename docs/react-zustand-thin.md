@@ -34,13 +34,16 @@ function View() {
 }
 ```
 
-Binding semantics to prove in E1 (tests first):
+Model snapshot semantics:
 
-- Snapshot: `model.getSnapshot()` returns the same reference until state changes;
+- Snapshot: `getModelStore(model).getSnapshot()` returns the same reference until state changes;
   updates are immutable shallow merges; unchanged patches do not notify.
+- Subscription: `getModelStore(model).subscribe(listener)` returns an unsubscribe.
+
+Future React binding requirements remain pending:
+
 - Selector equality: `Object.is` by default; `isEqual` is explicit and opt-in.
-- Subscription: `model.subscribe(listener)` returns an unsubscribe; the binding
-  disposes it on unmount and on model replacement.
+- Dispose subscriptions on unmount and model replacement.
 - `getServerSnapshot` equals the initial state so hydration matches.
 - `List`: items keep stable identity and key across reorder/edit; the list
   snapshot changes only when membership/order/an item changes.
@@ -49,20 +52,36 @@ Binding semantics to prove in E1 (tests first):
 - Async/lifecycle work lives in React effects with cleanup (AbortController);
   models expose actions, not a once-only `beforeMount` side-effect phase.
 
-Compatibility gaps to document as implemented: LEO `on`/`off`/`listenTo` events
-remain; `LEOElement` rendering is not part of this approach.
+LEO `on`/`off`/`listenTo` events remain; `LEOElement` rendering is not part of
+this approach.
 
 ### E1 model snapshot foundation
 
-Each `LEOObject` has a Zustand vanilla store. `getSnapshot()` returns its
-current shallow state snapshot, and `subscribe(listener)` returns an unsubscribe
-function. `setState`, direct property assignment and `clear()` publish a new
-snapshot after the state changes; unchanged updates do not publish. Existing
-model events remain available. Treat snapshots and nested values as immutable:
-mutating `attributes` or a nested value directly bypasses notifications.
-The new method names `getSnapshot` and `subscribe` can collide with legacy
-attributes of those names. Zustand is now included in the existing model bundles;
-its bundle cost relative to the baseline has not been measured.
+Each `LEOObject` has a Zustand vanilla store. The public `getModelStore(model)`
+helper returns a stable, read-only facade with `getSnapshot()` and
+`subscribe(listener)` operations. Use it when legacy model fields named
+`getSnapshot` or `subscribe` shadow the corresponding instance methods:
+
+```js
+import { getModelStore } from '@basiclines/leo'
+
+const store = getModelStore(model)
+const unsubscribe = store.subscribe(() => render(store.getSnapshot()))
+render(store.getSnapshot())
+```
+
+`setState`, direct property assignment and `clear()` publish a new shallow
+snapshot after state changes; unchanged updates do not publish. Legacy field
+values and `change:<field>`/`change` events remain intact. Treat snapshots and
+nested values as immutable: mutating `attributes` or a nested value directly
+bypasses notifications.
+
+The facade is an external-store read/subscribe contract; it does not expose
+Zustand's mutating methods or provide a React binding. Legacy fields with the
+names `getSnapshot` and `subscribe` still shadow the instance methods; use
+`getModelStore(model)` for collision-safe access. Zustand is now included in
+the existing model bundles; its bundle cost relative to the baseline has not
+been measured.
 
 This is not yet a React binding or the full E1 API. List membership and item
 changes are not represented in the inherited model snapshot. Selector equality,

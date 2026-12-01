@@ -1,5 +1,6 @@
 import assert from 'assert'
 import LEOObject from 'src/object'
+import { Model, getModelStore } from 'src/leo'
 
 describe('model external-store snapshots', function() {
 	it('keeps stable, independent snapshots through all legacy updates', function() {
@@ -36,10 +37,49 @@ describe('model external-store snapshots', function() {
 		assert.strictEqual(retained, 1)
 	})
 
-	it('preserves legacy attributes that have the new method names', function() {
-		const model = new LEOObject()
+	it('preserves legacy method-named fields and exposes a non-colliding store API', function() {
+		const model = new Model()
+		const legacyEvents = []
+		const changeEvents = []
+		model.on('change:subscribe', (value, property) => legacyEvents.push([property, value]))
+		model.on('change:getSnapshot', (value, property) => legacyEvents.push([property, value]))
+		model.on('change', (value, property) => changeEvents.push([value, property]))
 		model.setState({ getSnapshot: 'snapshot value', subscribe: 'subscription value' })
+
 		assert.strictEqual(model.getSnapshot, 'snapshot value')
 		assert.strictEqual(model.subscribe, 'subscription value')
+		assert.deepStrictEqual(legacyEvents, [
+			['getSnapshot', 'snapshot value'],
+			['subscribe', 'subscription value']
+		])
+		assert.deepStrictEqual(changeEvents, [[{
+			getSnapshot: 'snapshot value',
+			subscribe: 'subscription value'
+		}, undefined]])
+
+		const store = getModelStore(model)
+		assert.strictEqual(getModelStore(model), store)
+		assert.strictEqual(Object.isFrozen(store), true)
+		assert.strictEqual(store.setState, undefined)
+		assert.deepStrictEqual(store.getSnapshot(), {
+			getSnapshot: 'snapshot value',
+			subscribe: 'subscription value'
+		})
+
+		const notifications = []
+		const unsubscribe = store.subscribe((snapshot, previousSnapshot) => {
+			notifications.push([snapshot, previousSnapshot])
+		})
+		model.setState({ count: 1 })
+		assert.deepStrictEqual(notifications, [
+			[
+				{ getSnapshot: 'snapshot value', subscribe: 'subscription value', count: 1 },
+				{ getSnapshot: 'snapshot value', subscribe: 'subscription value' }
+			]
+		])
+
+		unsubscribe()
+		model.setState({ count: 2 })
+		assert.strictEqual(notifications.length, 1)
 	})
 })
