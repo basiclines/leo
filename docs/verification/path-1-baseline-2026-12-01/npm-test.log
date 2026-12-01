@@ -1,0 +1,15 @@
+
+> @basiclines/leo@0.6.3 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/leo-path1-issue130
+
+
+ Test Files  5 passed (5)
+      Tests  59 passed (59)
+   Start at  09:46:31
+   Duration  1.88s (environment 84%, tests 5%, transform 5%, import 3%, worker 1%)
+
+    Isolate  5 workers spawned · ~324ms startup each (spawn + environment, per file)
+             at least ~1.30s faster with isolate: false — reuses workers across files instead of one per file

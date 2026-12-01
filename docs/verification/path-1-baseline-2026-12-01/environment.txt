@@ -1,0 +1,6 @@
+head=b93a7bdf8fdb94ecd82e9733cc2605db07c17baf
+branch=factory/path-1/issue-130
+status=os=Linux x86_64
+node=v26.13.0
+npm=11.20.0
+package-lock-sha256=642c3c17cb19b5e85d55082cec58416bf47c5794965204f1fb48c97a2636a6b0

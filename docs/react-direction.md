@@ -26,6 +26,12 @@ delivery work must branch from and target its explicitly assigned
 `development/path-N`; release integration or separate maintenance on `master`
 requires explicit owner authorization.
 
+### Path-1 local verification
+
+The path-1 baseline recipe, recorded command outcomes and retained logs are in
+[Path 1 local verification](path-1-local-verification.md). This baseline is
+not a claim that the path's browser, accessibility or full docs-site gates pass.
+
 ### Shared decision discipline
 
 For substantive architecture, API or developer-experience decisions, check the

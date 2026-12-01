@@ -1,0 +1,7 @@
+npm ci exit=0
+npm-test exit=0
+npm-build exit=0
+npm-build-examples exit=0
+npm-test-examples exit=0
+npm-dist exit=0
+git-diff-check exit=0

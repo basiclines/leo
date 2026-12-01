@@ -1,0 +1,5 @@
+
+> @basiclines/leo@0.6.3 test:examples
+> node tests/integration/examples.js
+
+Built examples passed.
