@@ -1,0 +1,43 @@
+
+> @basiclines/leo@0.6.3 build:examples
+> webpack --config examples/webpack.config.js --context examples --mode production
+
+Hash: aac1a2705fb72e16b2c0
+Version: webpack 4.47.0
+Time: 1236ms
+Built at: 12/01/2026 9:46:36 AM
+                      Asset      Size  Chunks             Chunk Names
+    element-fetch-render.js  13.4 KiB       0  [emitted]  element-fetch-render
+  element-handling-click.js  13.3 KiB       1  [emitted]  element-handling-click
+  element-reactive-input.js  13.3 KiB       2  [emitted]  element-reactive-input
+ element-renders-element.js  13.7 KiB       3  [emitted]  element-renders-element
+element-searchable-table.js  25.3 KiB       4  [emitted]  element-searchable-table
+   element-sorting-table.js  25.4 KiB       5  [emitted]  element-sorting-table
+              keyed-list.js  14.4 KiB       6  [emitted]  keyed-list
+             list-create.js  13.4 KiB       7  [emitted]  list-create
+            shared-state.js  13.9 KiB       8  [emitted]  shared-state
+Entrypoint shared-state = shared-state.js
+Entrypoint keyed-list = keyed-list.js
+Entrypoint element-fetch-render = element-fetch-render.js
+Entrypoint element-reactive-input = element-reactive-input.js
+Entrypoint element-handling-click = element-handling-click.js
+Entrypoint element-renders-element = element-renders-element.js
+Entrypoint element-sorting-table = element-sorting-table.js
+Entrypoint element-searchable-table = element-searchable-table.js
+Entrypoint list-create = list-create.js
+ [3] ../src/leo.js 1.14 KiB {0} {1} {2} {3} {4} {5} {6} {7} {8} [built]
+ [8] ./shared-state/shared-state.js 866 bytes {8} [built]
+ [9] ./shared-state/counter.js 452 bytes {8} [built]
+[10] ./keyed-list/keyed-list.js 1.02 KiB {6} [built]
+[11] ./keyed-list/people.js 777 bytes {6} [built]
+[12] ./element-fetch-render/element-fetch-render.js 581 bytes {0} [built]
+[13] ./element-reactive-input/element-reactive-input.js 337 bytes {2} [built]
+[14] ./element-handling-click/element-handling-click.js 365 bytes {1} [built]
+[15] ./element-renders-element/element-renders-element.js 673 bytes {3} [built]
+[16] ./element-renders-element/child-element.js 234 bytes {3} [built]
+[17] ./element-sorting-table/element-sorting-table.js 1.02 KiB {5} [built]
+[18] ./element-sorting-table/users.js 14.5 KiB {5} [built]
+[19] ./element-searchable-table/element-searchable-table.js 1.04 KiB {4} [built]
+[20] ./element-searchable-table/users.js 14.5 KiB {4} [built]
+[21] ./list-create/list-create.js 495 bytes {7} [built]
+    + 7 hidden modules

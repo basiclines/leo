@@ -1,0 +1,36 @@
+
+> @basiclines/leo@0.6.3 dist
+> npm run build && gulp docs
+
+
+> @basiclines/leo@0.6.3 build
+> webpack --mode production
+
+Hash: 99c7cfe078214662e9f7
+Version: webpack 4.47.0
+Time: 371ms
+Built at: 12/01/2026 9:46:37 AM
+     Asset      Size  Chunks             Chunk Names
+element.js  11.8 KiB       0  [emitted]  element
+    leo.js  13.3 KiB       1  [emitted]  leo
+   list.js     5 KiB       2  [emitted]  list
+ object.js  4.07 KiB       3  [emitted]  object
+Entrypoint leo = leo.js
+Entrypoint list = list.js
+Entrypoint element = element.js
+Entrypoint object = object.js
+ [0] ./src/utils/events.js 2.79 KiB {0} {1} {2} {3} [built]
+ [1] ./src/object.js 4.36 KiB {0} {1} {2} {3} [built]
+ [2] ./src/utils/getter.js 169 bytes {0} {1} {2} {3} [built]
+ [3] ./src/utils/setter.js 657 bytes {0} {1} {2} {3} [built]
+ [4] ./src/render.js 8.91 KiB {0} {1} [built]
+ [5] ./src/list.js 2.6 KiB {1} {2} [built]
+ [6] ./src/element.js 5.79 KiB {0} {1} [built]
+ [7] multi ./src/leo.js 28 bytes {1} [built]
+ [8] ./src/leo.js 1.14 KiB {1} [built]
+ [9] multi ./src/list.js 28 bytes {2} [built]
+[10] multi ./src/element.js 28 bytes {0} [built]
+[11] multi ./src/object.js 28 bytes {3} [built]
+[09:46:38] Using gulpfile /tmp/leo-path1-issue130/gulpfile.js
+[09:46:38] Starting 'docs'...
+[09:46:38] Finished 'docs' after 549 ms
