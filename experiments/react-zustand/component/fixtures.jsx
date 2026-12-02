@@ -72,7 +72,13 @@ class AsyncRoot extends Component {
 		const controller = new AbortController()
 		const { id, load } = this.props
 		this.setState({ status: 'loading' })
-		Promise.resolve(load(id, controller.signal)).then(
+		let result
+		try {
+			result = load(id, controller.signal)
+		} catch (error) {
+			result = Promise.reject(error)
+		}
+		Promise.resolve(result).then(
 			value => {
 				if (!controller.signal.aborted) this.setState({ status: 'ready', value })
 			},

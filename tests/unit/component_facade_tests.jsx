@@ -1,6 +1,7 @@
 import { StrictMode, Suspense, act, createElement, startTransition } from 'react'
 import { createRoot } from 'react-dom/client'
 import Component from '../../experiments/react-zustand/component/component.jsx'
+import fixtures from '../../experiments/react-zustand/component/fixtures.jsx'
 import { LEOElement } from '../../experiments/react-zustand/component/index.js'
 import Model from '../../experiments/react-zustand/component/model.js'
 
@@ -198,6 +199,44 @@ describe('Component experiment facade', () => {
 		view.unmount()
 		expect(setups).toBe(cleanups)
 		expect(layouts).toBe(layoutCleanups)
+	})
+
+	it('routes synchronous loader throws through error state and retry', async () => {
+		const failures = [
+			() => { throw new Error('unavailable') },
+			() => Promise.reject(new Error('unavailable'))
+		]
+		const errorStates = []
+
+		for (const fail of failures) {
+			let calls = 0
+			const load = () => {
+				calls++
+				if (calls === 1) return fail()
+				return Promise.resolve('loaded')
+			}
+			const view = mount(createElement(fixtures.async.Root, { id: 'item', load }))
+
+			await act(async () => {
+				await Promise.resolve()
+				await Promise.resolve()
+			})
+			const status = view.container.querySelector('[data-testid="status"]').textContent
+			errorStates.push(status)
+			expect(status).toBe('error:unavailable')
+
+			act(() => view.container.querySelector('[data-testid="retry"]').click())
+			await act(async () => {
+				await Promise.resolve()
+				await Promise.resolve()
+			})
+
+			expect(calls).toBe(2)
+			expect(view.container.querySelector('[data-testid="status"]').textContent).toBe('ready:loaded')
+			view.unmount()
+		}
+
+		expect(errorStates).toEqual(['error:unavailable', 'error:unavailable'])
 	})
 
 	it('uses a fresh component instance for a fresh mount', () => {
