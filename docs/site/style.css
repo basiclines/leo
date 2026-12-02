@@ -1,0 +1,15 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; line-height: 1.6; color: #172033; }
+body { margin: 0; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1rem 2rem; background: #eaf0fa; }
+header > a { font-weight: bold; }
+a { color: #174ca6; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #a03700; outline-offset: 3px; }
+.skip { position: absolute; left: -10000px; }
+.skip:focus { left: 1rem; top: 1rem; background: white; z-index: 1; }
+.layout { display: grid; grid-template-columns: 14rem minmax(0, 52rem); gap: 2rem; padding: 1rem 2rem; }
+nav a { display: block; padding: .2rem 0; }
+[aria-current] { font-weight: bold; }
+main { min-width: 0; }
+pre { overflow: auto; padding: 1rem; background: #f0f3f8; }
+code { font-family: ui-monospace, monospace; }
+@media (max-width: 650px) { .layout { display: block; padding: 1rem; } }

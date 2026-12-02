@@ -1,0 +1,27 @@
+<p>Path 1 is experimental and not recommended for production use without
+independent evaluation. This documentation describes the target checkout;
+it does not establish a published package, compatibility percentage, or
+performance advantage.</p>
+<ul>
+<li>There is no built-in SSR or hydration contract. SSR is not required for
+this custom engine; browser globals and custom elements are used by Component.</li>
+<li>There are no React hooks, synthetic events, automatic JSX runtime, or
+promised React class compatibility. Function descriptions have no hidden
+lifecycle or subscription.</li>
+<li>State observation is shallow for plain objects and arrays. State fields
+must not shadow framework methods or internal bookkeeping. List removal and
+reordering have no public API in this checkout.</li>
+<li>String templates are trusted HTML, not escaping. Never interpolate
+untrusted text; use structured string children for literal text. Custom
+elements render in light DOM, not automatic CSS isolation.</li>
+<li>Sibling keys must be unique. Fragments flatten and do not provide keyed
+multi-node groups. A keyed function must return one node. Removing a node
+discards its browser-owned draft; controlled inputs can overwrite it.</li>
+<li>Async retries, cancellation and stale-result protection are application
+responsibilities. The <a href="async.html">pattern</a> is not a built-in API.</li>
+<li>Bundled TypeScript declarations, accessibility across all components,
+browser coverage and general performance are not established. Test your own
+use cases and environments.</li>
+</ul>
+<p>See <a href="migration.html">migration</a> and
+<a href="debugging.html">debugging</a> for practical checks.</p>

@@ -1,0 +1,44 @@
+<p>LEO does not provide a fetch, cache, cancellation, or retry API. Model the
+loading state explicitly and choose who owns the request. The following
+controller uses standard browser APIs; it is application code, not a built-in
+LEO facility.</p>
+<pre><code>import { Model } from '@basiclines/leo'
+
+const state = new Model({ status: 'idle', items: [], error: null })
+let generation = 0
+let controller
+
+async function load() {
+  const current = ++generation
+  if (controller) controller.abort()
+  controller = new AbortController()
+  state.setState({ status: 'loading', error: null })
+  try {
+    const response = await fetch('/api/items', { signal: controller.signal })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const items = await response.json()
+    if (current === generation) state.setState({ status: 'ready', items })
+  } catch (error) {
+    if (current === generation) {
+      state.setState({ status: 'error', error: String(error) })
+    }
+  }
+}
+
+function cancel() {
+  ++generation
+  if (controller) controller.abort()
+  controller = undefined
+  state.setState({ status: 'idle', error: null })
+}
+// Render status, items and error from state; a Retry button calls load().</code></pre>
+<p>The generation check prevents an older response or error from overwriting a
+newer request, including when a transport ignores abort. <code>cancel</code>
+invalidates pending results before aborting. The try block also catches a
+synchronous fetch failure. A view-owned request can be cancelled in
+<code>dismount</code>; do not cancel a shared request merely because one of
+several views disconnected. Define that lifetime in the owning application.</p>
+<p>This example requires an actual endpoint and application-specific error and
+accessibility handling. It is not proof of a packaged async fixture or a
+race-free application. See <a href="debugging.html">debugging</a> and
+<a href="limitations.html">limitations</a>.</p>

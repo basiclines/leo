@@ -1,0 +1,27 @@
+const { test, expect } = require('@playwright/test')
+
+test('version and guides are navigable with a keyboard', async ({ page }) => {
+  expect((await page.goto('/')).status()).toBe(200)
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Tab')
+  await expect(page.getByText('Choose a version')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('navigation', { name: 'Versions' }).getByRole('link')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible()
+  const guides = page.getByRole('navigation', { name: 'Guides' })
+  await expect(guides.getByRole('link')).toHaveCount(8)
+  for (const name of ['Getting started', 'API', 'Ownership', 'Async', 'Debugging', 'Migration', 'Limitations']) {
+    await expect(guides.getByRole('link', { name, exact: true })).toBeVisible()
+  }
+  await guides.getByRole('link', { name: 'Getting started' }).focus()
+  const [response] = await Promise.all([page.waitForNavigation(), page.keyboard.press('Enter')])
+  expect(response.status()).toBe(200)
+  await expect(page.getByRole('heading', { name: 'Getting started' })).toBeVisible()
+  await page.getByText('Version: 0.6.3 development snapshot').focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('navigation', { name: 'Versions' }).getByRole('link')).toBeVisible()
+})

@@ -1,0 +1,33 @@
+<p>Use Node 22 or newer and a modern browser with custom elements and Proxy.
+The code in this checkout is experimental and has not been published as this
+version. Work from the Path 1 branch rather than assuming an npm package has
+the same API.</p>
+<h2>Run the existing examples</h2>
+<pre><code>npm ci --ignore-scripts --no-audit --no-fund
+npm test
+npm run build:examples
+python3 -m http.server 8000</code></pre>
+<p>Open <code>http://localhost:8000/examples/shared-state/</code> to try two
+views sharing a counter, and <code>http://localhost:8000/examples/keyed-list/</code>
+to edit a note and reverse the list. Stop the server with Ctrl-C.
+The examples build separately from the library.</p>
+<h2>A small component</h2>
+<p>The following uses a bundler that resolves the package import. Build this
+checkout with <code>npm run build</code> first if linking to its local package.
+The browser must load the resulting application bundle.</p>
+<pre><code>import { Model, Component, createElement } from '@basiclines/leo'
+
+const counter = new Model({ count: 0 })
+class CounterView extends Component {
+  beforeMount() { this.data = counter }
+  render() {
+    return createElement('button', {
+      onClick: () =&gt; counter.setState(s =&gt; ({ count: s.count + 1 }))
+    }, `Count: ${this.data.count}`)
+  }
+}
+customElements.define('counter-view', CounterView)</code></pre>
+<p>Place <code>&lt;counter-view&gt;&lt;/counter-view&gt;</code> in the page.
+A second instance observes the same counter. Attach the model before rendering:
+the function itself does not subscribe. See <a href="ownership.html">ownership</a>
+for cleanup and <a href="api.html">API</a> for rendering and events.</p>

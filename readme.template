@@ -64,6 +64,16 @@ python3 -m http.server 8000
 `npm run dist` builds the UMD bundles in `dist/` (git-ignored, built in CI) and generates this README from
 `readme.template`. Edit the template, not the generated README.
 
+For the Path 1 guides and local versioned documentation site:
+
+```bash
+npm run docs:build
+npm run docs:preview
+```
+
+Open <http://127.0.0.1:4174/>. The site describes this checkout, not a
+published release. See [the site maintenance guide](docs/site/README.md).
+
 
 ## Object usage
 

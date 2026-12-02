@@ -8,7 +8,10 @@
     "test": "vitest run",
     "test:browser": "playwright test --config tests/browser/playwright.config.js",
     "test:examples": "node tests/integration/examples.js",
+    "test:docs": "playwright test --config tests/docs/playwright.config.js",
     "build": "webpack --mode production",
+    "docs:build": "node docs/site/build.js",
+    "docs:preview": "node docs/site/preview.js",
     "build:examples": "webpack --config examples/webpack.config.js --context examples --mode production",
     "watch": "webpack --watch",
     "dist": "npm run build && gulp docs"

@@ -1,0 +1,25 @@
+<h2>View did not update</h2>
+<p>Confirm the component is connected, its <code>data</code> is the intended
+Model or List, and <code>shouldRender</code> returns true. Subscribe with a
+temporary <code>model.on('change', handler)</code> and remove that exact
+handler afterwards. Replace nested objects rather than mutating them in place.
+Check the browser console for duplicate keys or invalid render descriptions.</p>
+<h2>DOM, attributes, and input</h2>
+<p>Model updates render synchronously, but external attribute changes are
+observed at a MutationObserver checkpoint. Use stable, unique sibling keys for
+reordering and verify node identity and focus in a real browser. A controlled
+<code>value</code> comes from the model; omit it or use
+<code>defaultValue</code> for a browser-owned draft. Native
+<code>onChange</code> is not React's input event; use <code>onInput</code> for
+each edit.</p>
+<h2>Lifecycle and requests</h2>
+<p>Count setup and cleanup across disconnect and reconnect. Verify your own
+event handlers are removed, and distinguish a component subscription from a
+shared model subscription. For requests, log the request generation, state,
+and cancellation path without logging private data; check that a late response
+cannot replace a newer one. See the <a href="async.html">async pattern</a>.</p>
+<p>From a clean checkout run <code>npm test</code> and
+<code>npm run build:examples &amp;&amp; npm run test:examples</code>; the
+repository's browser tests require Playwright Chromium and
+<code>npm run test:browser</code>. A passing test is evidence for its tested
+scenario, not a general production guarantee.</p>

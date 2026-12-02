@@ -1,0 +1,24 @@
+<p>Keep application state and actions in models; components describe views.
+Create a shared model outside per-connection callbacks when multiple components
+need the same state. The <a href="getting-started.html">counter</a> demonstrates
+this. Removing a view does not dispose the shared model or its other observers.</p>
+<h2>Subscriptions and replacement</h2>
+<p>A mounted component observes its <code>data</code>, <code>attrs</code>, and
+Model or List references reachable through their attributes. A List forwards
+changes from its immediate items. Replacing an observed model reference or
+<code>this.data</code> removes old component subscriptions and observes the new
+one. Nested plain objects and arrays are not deeply observable: replace the
+field with <code>setState</code> or use an observable model.</p>
+<p>For a subscription you create yourself, retain the exact handler and pair
+<code>on</code> with <code>off</code>. Use <code>listenTo</code> and
+<code>stopListening</code> when the listener is itself a Model. Never mutate
+<code>attributes</code> or <code>models</code> directly; doing so bypasses the
+intended notifications.</p>
+<h2>Connection lifetime</h2>
+<p><code>beforeMount</code>, <code>mount</code>, and <code>dismount</code> run
+on each connection, not just once per element object. Set up a timer or external
+listener in <code>mount</code> and undo it in <code>dismount</code>. On
+reconnection, existing data is retained unless your callback replaces it.
+Do not create a new supposedly shared model in every <code>beforeMount</code>.
+See <a href="async.html">async</a> for requests owned by a view versus shared
+requests owned by a model.</p>

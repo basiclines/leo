@@ -1,0 +1,24 @@
+<p>Migration is incremental and application-specific; this is not a drop-in
+React replacement. Begin with a small view and a model independent of the DOM.
+Run both old and new behavior against the same observable user scenarios
+before moving more application state.</p>
+<h2>From legacy LEO names or direct DOM</h2>
+<p><code>LEOObject</code>, <code>LEOList</code>, and <code>LEOElement</code>
+still alias <code>Model</code>, <code>List</code>, and <code>Component</code>.
+Rename imports when convenient; existing direct assignments still work. A
+legacy <code>render()</code> that mutates the DOM and returns undefined remains
+supported, but bypasses incremental reconciliation. Convert one view at a time
+to return <code>createElement</code> descriptions and verify its event and
+input behavior.</p>
+<h2>From React</h2>
+<p>Move business state and actions into a Model, attach it to a custom element,
+and render stateless function descriptions with <code>createElement</code> or a
+classic JSX transform configured for that factory. Use native event semantics
+and move effect cleanup into the appropriate connection lifetime. Do not assume
+hooks, a React renderer, React context, automatic JSX runtime, synthetic events,
+or React class compatibility. See <a href="ownership.html">ownership</a> and
+<a href="api.html">API</a>.</p>
+<p>Before replacing a list, test edits, focus, reordering and removal in the
+target browser. There is no public List removal/reorder API, so model that
+behavior explicitly rather than relying on internal arrays. See
+<a href="limitations.html">limitations</a> for unsupported and unverified areas.</p>

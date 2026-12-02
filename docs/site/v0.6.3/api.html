@@ -1,0 +1,51 @@
+<p>Path 1 exports <code>Model</code>, <code>List</code>, <code>Component</code>,
+<code>createElement</code> and <code>Fragment</code>. The deprecated names
+<code>LEOObject</code>, <code>LEOList</code> and <code>LEOElement</code> are
+aliases of the same classes.</p>
+<h2>Model</h2>
+<p><code>new Model(attributes)</code> shallow-copies initial attributes.
+Read fields directly; <code>setState(patch)</code> or
+<code>setState(previous =&gt; patch)</code> shallow-merges a plain object. It
+commits changed fields before notification, compares with <code>Object.is</code>,
+emits <code>change:field</code> per changed field and one <code>change</code>.
+For a single field, <code>change</code> receives the value and property; for
+multiple fields it receives a shallow snapshot and an undefined property.
+Updates are synchronous and separate calls are not batched. Direct assignment
+is also supported, but emits general <code>change</code> before the field event.</p>
+<p><code>on(event, handler)</code>, <code>off(event, handler)</code>,
+<code>trigger(event, value)</code>, <code>listenTo(model, event, handler)</code>,
+and <code>stopListening(model, event, handler)</code> manage events.
+<code>clear()</code> removes fields and notifies; <code>clone()</code> makes
+a shallow base Model without listeners. <code>has(name)</code> is false for
+null or undefined; <code>isEmpty</code> checks the attributes map. Do not
+shadow methods or bookkeeping names with state.</p>
+<h2>List</h2>
+<p><code>new List(items)</code> wraps each supplied item in its model class.
+<code>push</code>, <code>unshift</code>, and <code>add</code> add an item or
+array; each addition emits <code>add</code>, and adding an array also emits
+<code>update</code>. Immediate item changes emit list <code>change</code>.
+<code>length</code>, <code>isEmpty</code>, <code>map</code>,
+<code>forEach</code>, <code>reduce</code>, <code>find</code>,
+<code>filter</code>, <code>every</code>, <code>pluck</code>, and
+<code>toJSON</code> expose collection operations. There is no public removal
+or reorder API in this implementation; do not mutate <code>models</code>
+directly to simulate one.</p>
+<h2>Component and rendering</h2>
+<p><code>Component</code> is a custom element in the light DOM. Each connection
+calls <code>beforeMount()</code>, renders, observes, binds handlers, then calls
+<code>mount()</code>; disconnection stops observation, unbinds, and calls
+<code>dismount()</code>. <code>data</code> must be a Model or List; replacement
+while mounted refreshes subscriptions and renders. <code>attrs</code> is a
+Model representing DOM attributes. DOM changes arrive at a MutationObserver
+checkpoint; values are strings or null. <code>shouldRender(property, value)</code>
+can suppress rendering. <code>find</code> and <code>findAll</code> query within
+the element. Override <code>bind</code> only with matching cleanup; the default
+binds supported element event methods.</p>
+<p><code>render()</code> can return a trusted HTML string or
+<code>createElement(type, props, ...children)</code> descriptions. A null result
+clears the view; undefined leaves legacy direct-DOM rendering alone. Functions
+are stateless render functions; <code>Fragment</code> flattens children. Stable
+unique sibling <code>key</code> values (or <code>data-key</code> in strings)
+preserve nodes when reordered. Native event props use names like
+<code>onClick</code> and <code>onInput</code>; <code>ref</code> is a callback.
+See <a href="limitations.html">limitations</a> for escaping, forms, and unsupported cases.</p>
