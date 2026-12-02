@@ -6,6 +6,7 @@
   "main": "dist/leo.js",
   "scripts": {
     "test": "vitest run",
+    "test:browser": "playwright test --config tests/browser/playwright.config.js",
     "test:examples": "node tests/integration/examples.js",
     "build": "webpack --mode production",
     "build:examples": "webpack --config examples/webpack.config.js --context examples --mode production",
@@ -48,6 +49,7 @@
   },
   "devDependencies": {
     "babel-plugin-transform-react-jsx": "^6.24.1",
+    "@playwright/test": "1.65.2",
     "jsdom": "^26.1.0",
     "terser-webpack-plugin": "^4.2.3",
     "vitest": "^5.1.0",
