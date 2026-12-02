@@ -1,0 +1,156 @@
+:root {
+	color-scheme: light;
+	font-family: system-ui, sans-serif;
+	background: #f1f5f4;
+	color: #172a2a;
+}
+
+body {
+	margin: 0;
+}
+
+main {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 2rem 1rem;
+}
+
+h1 {
+	margin: 0.25rem 0;
+	font-size: clamp(2rem, 6vw, 3.5rem);
+	letter-spacing: -0.05em;
+}
+
+.eyebrow {
+	color: #16665b;
+	font-size: 0.85rem;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.workspace {
+	margin-top: 1.5rem;
+	padding: clamp(1rem, 3vw, 2rem);
+	border: 1px solid #c8d8d5;
+	border-radius: 1rem;
+	background: #fff;
+	box-shadow: 0 0.5rem 1.5rem #163b3710;
+}
+
+.controls {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 1rem;
+	margin: 1.25rem 0;
+}
+
+label {
+	display: grid;
+	gap: 0.35rem;
+	font-weight: 650;
+}
+
+input,
+select,
+button {
+	min-height: 2.6rem;
+	padding: 0.45rem 0.65rem;
+	border: 1px solid #91aaa5;
+	border-radius: 0.5rem;
+	background: white;
+	color: inherit;
+	font: inherit;
+}
+
+input[type="checkbox"] {
+	min-height: auto;
+	width: 1.1rem;
+	height: 1.1rem;
+}
+
+.checkbox {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	align-self: end;
+}
+
+button {
+	border-color: #145b52;
+	background: #145b52;
+	color: white;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+button:disabled {
+	border-color: #b6c3c0;
+	background: #e8eeec;
+	color: #586562;
+	cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+	outline: 3px solid #f0ad37;
+	outline-offset: 2px;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.status {
+	min-height: 1.5rem;
+	padding: 0.75rem;
+	border-left: 4px solid #328174;
+	background: #e9f5f2;
+}
+
+.status[data-state="error"] {
+	border-color: #a33030;
+	background: #fff0ef;
+	color: #7d1e1e;
+}
+
+.table-wrap {
+	overflow-x: auto;
+	margin-top: 1.25rem;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95rem;
+}
+
+caption {
+	padding: 0.6rem 0;
+	text-align: left;
+	font-weight: 750;
+}
+
+th,
+td {
+	padding: 0.7rem;
+	border-bottom: 1px solid #dce5e3;
+	text-align: left;
+	white-space: nowrap;
+}
+
+th {
+	background: #edf4f2;
+}
+
+tbody tr[data-selected="true"] {
+	background: #fff5d8;
+}
+
+.selection {
+	min-height: 1.5rem;
+	color: #31514c;
+}

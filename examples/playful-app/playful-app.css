@@ -1,0 +1,82 @@
+:root {
+	color-scheme: dark;
+	font-family: system-ui, sans-serif;
+	background: #10152b;
+	color: #f5f4ff;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: radial-gradient(ellipse at top, #363260, #10152b 65%);
+}
+
+main {
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 3rem 1.25rem;
+}
+
+h1 {
+	margin: 0.25rem 0;
+	font-size: clamp(2.5rem, 8vw, 4.5rem);
+	letter-spacing: -0.06em;
+}
+
+.eyebrow {
+	color: #f5c6ff;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.arcade {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 1rem;
+	margin: 2rem 0;
+}
+
+.panel {
+	padding: 1.5rem;
+	border: 1px solid #7773ad;
+	border-radius: 1.25rem;
+	background: #1d2341dd;
+	box-shadow: 0 1rem 2rem #080b1b66;
+}
+
+.score {
+	color: #ffe189;
+	font-size: 2.5rem;
+	font-weight: 800;
+}
+
+.actions {
+	display: grid;
+	gap: 0.75rem;
+}
+
+button {
+	min-height: 2.75rem;
+	padding: 0.65rem 1rem;
+	border: 0;
+	border-radius: 0.75rem;
+	background: #f4b7ff;
+	color: #211b3c;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+button:hover {
+	background: #ffdf97;
+}
+
+button:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 3px;
+}
+
+.hint {
+	color: #d3d4ea;
+}

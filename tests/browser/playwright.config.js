@@ -13,7 +13,7 @@ module.exports = defineConfig({
 		use: { browserName: 'chromium' }
 	}],
 	webServer: {
-		command: 'node serve-keyed-list.js',
+		command: 'node serve-examples.js',
 		url: 'http://127.0.0.1:4173/keyed-list',
 		reuseExistingServer: false
 	}

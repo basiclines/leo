@@ -8,6 +8,7 @@
     "test": "vitest run",
     "test:browser": "playwright test --config tests/browser/playwright.config.js",
     "test:examples": "node tests/integration/examples.js",
+    "preview:examples": "node tests/browser/serve-examples.js",
     "build": "webpack --mode production",
     "build:examples": "webpack --config examples/webpack.config.js --context examples --mode production",
     "watch": "webpack --watch",

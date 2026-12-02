@@ -11,6 +11,30 @@ const routes = new Map([
 	['/dist/keyed-list.js', {
 		file: path.join(root, 'examples/dist/keyed-list.js'),
 		type: 'text/javascript; charset=utf-8'
+	}],
+	['/playful-app', {
+		file: path.join(root, 'examples/playful-app/index.html'),
+		type: 'text/html; charset=utf-8'
+	}],
+	['/playful-app.css', {
+		file: path.join(root, 'examples/playful-app/playful-app.css'),
+		type: 'text/css; charset=utf-8'
+	}],
+	['/dist/playful-app.js', {
+		file: path.join(root, 'examples/dist/playful-app.js'),
+		type: 'text/javascript; charset=utf-8'
+	}],
+	['/async-data-console', {
+		file: path.join(root, 'examples/async-data-console/index.html'),
+		type: 'text/html; charset=utf-8'
+	}],
+	['/async-data-console.css', {
+		file: path.join(root, 'examples/async-data-console/async-data-console.css'),
+		type: 'text/css; charset=utf-8'
+	}],
+	['/dist/async-data-console.js', {
+		file: path.join(root, 'examples/dist/async-data-console.js'),
+		type: 'text/javascript; charset=utf-8'
 	}]
 ])
 
@@ -40,5 +64,5 @@ http.createServer((request, response) => {
 		response.end(contents)
 	})
 }).listen(4173, '127.0.0.1', () => {
-	console.log('Keyed-list browser fixture listening on 127.0.0.1:4173')
+	console.log('LEO examples listening on 127.0.0.1:4173')
 })

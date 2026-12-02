@@ -5,6 +5,8 @@ module.exports = {
 	entry: {
 		'shared-state': './shared-state/shared-state.js',
 		'keyed-list': './keyed-list/keyed-list.js',
+		'playful-app': './playful-app/playful-app.js',
+		'async-data-console': './async-data-console/async-data-console.js',
 		'element-fetch-render': './element-fetch-render/element-fetch-render.js',
 		'element-reactive-input': './element-reactive-input/element-reactive-input.js',
 		'element-handling-click': './element-handling-click/element-handling-click.js',
