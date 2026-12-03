@@ -10,5 +10,6 @@ npm run build:examples
 npm run preview:examples
 ```
 
-Open <http://127.0.0.1:4173/playful-app>. The score and message update in both
-panels when a comet is caught. Resetting the sky updates the same shared model.
+Open <http://127.0.0.1:4173/playful-app>. Catching a comet updates the shared
+score and message shown in the score panel. Use the controls panel to catch
+another comet or reset the same shared model.
